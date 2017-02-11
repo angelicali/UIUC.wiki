@@ -105,7 +105,7 @@ char *foo(int var){
     return output;
 }
 ```
-Yes, static variables are in the data segment, so it will exist outside the function as well.
+Yes, static variables are in the static memory, so it will exist outside the function as well.
 
 Write a function that accepts a string and opens that file prints out the file 40 bytes at a time but every other print reverses the string (try using POSIX API for this).
 ---
