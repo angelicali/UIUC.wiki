@@ -29,8 +29,9 @@ int main(){
 ```
 will print out
 ```
-Hello It's a small place
+Hello It's a small
 World
+place
 ```
 because the `stdout` stream is buffered, it will only print out what's in the buffer after it reaches a new line or when `fflush(stdout)` is called.  
 
