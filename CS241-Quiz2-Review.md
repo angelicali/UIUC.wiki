@@ -5,4 +5,9 @@
 - **Stack**
 - **Heap**
 - **Data Segment** Stores all your globals. Writable.
-- **Text Segment** Stores your code. The only executable section.
+- **Text Segment** Stores your code. The only executable section.   
+
+## Fork, Exec, Wait ##
+### Child processes #
+**Orphan**: Children finishes after the parent exits. Children will be assigned to `init`(process with pid 1) and become orphans.   
+**Zombie**: Children finishes before the parent exits(if nobody waited for them).
