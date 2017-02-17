@@ -38,7 +38,8 @@ NO. Each process gets its own address space.
 Where is the heap, stack, data, and text segment? Which segments can you write to? What are invalid memory addresses?
 ---
 See [wikibook](https://github.com/angrave/SystemProgramming/wiki/Processes%2C-Part-1%3A-Introduction#memory-layout)   
-You can write to heap, stack, data segments.
+You can write to heap, stack, data segments.  
+If you try to read from invalid memory addresses: segfault.  
 
 Code me up a fork bomb in C (please don't run it).
 ---
