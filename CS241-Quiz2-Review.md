@@ -12,8 +12,18 @@
 **Orphan**: Children finishes after the parent exits. Children will be assigned to `init`(process with pid 1) and become orphans.   
 **Zombie**: Children finishes before the parent exits(if nobody waited for them).
 
-# Memory #
+# Memory Allocation #
+## Placement Strategy #
+**Best Fit** O(n); high external fragmentation   
+**Worst Fit** O(n); bad for large allocations
+**First Fit** average O(1)  
+
+**Buddy Allocator** fast(easy coalescing, like 2048); high internal fragmentation   
+**Slab Allocator/Memory Pool** fixed size blocks   
+
+**Natural Alignment**[*](https://www.quora.com/What-is-natural-alignment-Why-should-a-generic-pointer-be-aligned) when an object is aligned to its size. (A memory address A is said to be *n-byte aligned* when n is a power-of-2 and A is a multiple of n)   
+**Boundary Tags** allows constant time coalescing
+
 ## Fragmentation #
 **External**: unallocated heap memory is fragmented into smaller pieces.   
-**Internal**: give a block larger than allocation size\
-.
+**Internal**: give a block larger than allocation size.
