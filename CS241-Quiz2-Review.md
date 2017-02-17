@@ -14,5 +14,6 @@
 
 # Memory #
 ## Fragmentation #
-**External**: unallocated heap memory is fragmented into smaller pieces.
-**Internal**: allocated more memory than needed.
+**External**: unallocated heap memory is fragmented into smaller pieces.   
+**Internal**: give a block larger than allocation size\
+.
