@@ -11,3 +11,8 @@
 ### Child processes #
 **Orphan**: Children finishes after the parent exits. Children will be assigned to `init`(process with pid 1) and become orphans.   
 **Zombie**: Children finishes before the parent exits(if nobody waited for them).
+
+# Memory #
+## Fragmentation #
+**External**: unallocated heap memory is fragmented into smaller pieces.
+**Internal**: allocated more memory than needed.
