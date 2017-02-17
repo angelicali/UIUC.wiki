@@ -59,4 +59,4 @@ Write a function that fork exec waits an executable, and using the wait macros t
 ---
 ...
 
-# Memory
+# Memory [*](https://github.com/angelicali/UIUC/wiki/CS241-Quiz2-Review#memory-allocation)#
