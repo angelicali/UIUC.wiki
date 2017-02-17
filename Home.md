@@ -1,4 +1,5 @@
 - CS241
     - [Quiz1 Review](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review)   C
+        - Answers to review questions(NOT complete) [1](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review:-Answers-to-Review-Questions) [2](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review:-Answers-to-Review-Questions-2)
     - [Quiz2 Review](https://github.com/angelicali/UIUC/wiki/CS241-Quiz2-Review)   Processes & Memory
-       
+        - [Answers to review questions] (https://github.com/angelicali/UIUC/wiki/CS241-Quiz2-Review:-Answers-to-Review-Questions)
