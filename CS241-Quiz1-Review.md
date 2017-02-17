@@ -1,4 +1,3 @@
-###Answers to review questions(NOT complete) [1](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review:-Answers-to-Review-Questions) [2](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review:-Answers-to-Review-Questions-2)
 ## Memory Allocation<sup>[*](http://stackoverflow.com/questions/8385322/difference-between-static-memory-allocation-and-dynamic-memory-allocation)</sup>
 ### Dynamic Memory Allocation
 Allocate memory on the heap using `malloc()` and its family.
