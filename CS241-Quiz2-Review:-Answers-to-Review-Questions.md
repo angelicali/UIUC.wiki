@@ -1,3 +1,4 @@
+# Processes
 What is the difference between execs with a p and without a p? How do you pass in command line arguments to `execl*`? How about `execv*`? What should be the first command line argument by convention?
 ---
 With a `p`: They'll use the env variable **PATH** to look for the executable.   
@@ -28,7 +29,7 @@ SIGINT
 My terminal is anchored to PID = 1337 and has just become unresponsive. Write me the terminal command and the C code to send `SIGQUIT` to it.
 ---
 `kill -3 1337`
-`kill(1337,SIGQUIT)`
+`kill(1337,SIGQUIT);`
 
 Can one process alter another processes memory through normal means? Why?
 ---
@@ -36,8 +37,25 @@ NO. Each process gets its own address space.
 
 Where is the heap, stack, data, and text segment? Which segments can you write to? What are invalid memory addresses?
 ---
+See [wikibook](https://github.com/angrave/SystemProgramming/wiki/Processes%2C-Part-1%3A-Introduction#memory-layout)   
+You can write to heap, stack, data segments.
 
-* Code me up a fork bomb in C (please don't run it).
-* What is an orphan? How does it become a zombie? How do I be a good parent?
-* Don't you hate it when your parents tell you that you can't do something? Write me a program that sends `SIGSTOP` to your parent.
-* Write a function that fork exec waits an executable, and using the wait macros tells me if the process exited normally or if it was signaled. If the process exited normally, then print that with the return value. If not, then print the signal number that caused the process to terminate.
+Code me up a fork bomb in C (please don't run it).
+---
+`while(1) fork();`   
+
+What is an orphan? How does it become a zombie? How do I be a good parent?
+---
+**Orphan**: Children finishes after the parent exits. Children will be assigned to `init`(process with pid 1) and become orphans.   
+**Zombie**: Children finishes before the parent exits(if nobody waited for them).   
+Good parent: Wait for children. 
+
+Don't you hate it when your parents tell you that you can't do something? Write me a program that sends `SIGSTOP` to your parent.
+---
+`kill(getppid(),SIGSTOP);`  
+
+Write a function that fork exec waits an executable, and using the wait macros tells me if the process exited normally or if it was signaled. If the process exited normally, then print that with the return value. If not, then print the signal number that caused the process to terminate.
+---
+...
+
+# Memory
