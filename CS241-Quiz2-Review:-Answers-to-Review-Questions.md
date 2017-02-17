@@ -17,12 +17,26 @@ What is the `int *status` pointer passed into wait? When does wait fail?
 
 What are some differences between `SIGKILL`, `SIGSTOP`, `SIGCONT`, `SIGINT`? What are the default behaviors? Which ones can you set up a signal handler for?
 ---
-See [wikibook](https://github.com/angrave/SystemProgramming/wiki/Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#whats-a-signal)
+See [wikibook](https://github.com/angrave/SystemProgramming/wiki/Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#whats-a-signal)   
+p.s. all information available on `man 7 signal`   
+p.p.s. `/word` can search for 'word' in the current page   
+p.p.s. if forgot which section something's in: `man -k signal`
 
-* What signal is sent when you press `CTRL-C`?
-* My terminal is anchored to PID = 1337 and has just become unresponsive. Write me the terminal command and the C code to send `SIGQUIT` to it.
-* Can one process alter another processes memory through normal means? Why?
-* Where is the heap, stack, data, and text segment? Which segments can you write to? What are invalid memory addresses?
+What signal is sent when you press `CTRL-C`?
+---
+SIGINT   
+My terminal is anchored to PID = 1337 and has just become unresponsive. Write me the terminal command and the C code to send `SIGQUIT` to it.
+---
+`kill -3 1337`
+`kill(1337,SIGQUIT)`
+
+Can one process alter another processes memory through normal means? Why?
+---
+NO. Each process gets its own address space.
+
+Where is the heap, stack, data, and text segment? Which segments can you write to? What are invalid memory addresses?
+---
+
 * Code me up a fork bomb in C (please don't run it).
 * What is an orphan? How does it become a zombie? How do I be a good parent?
 * Don't you hate it when your parents tell you that you can't do something? Write me a program that sends `SIGSTOP` to your parent.
