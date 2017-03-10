@@ -121,13 +121,30 @@ void sub(int value) {
 ## Q6
 A non-threadsafe data structure has `size()` `enq` and `deq` methods. Use condition variable and mutex lock to complete the thread-safe, blocking versions.
 ````C
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t cv = PTHREAD_COND_INITIALIZER;
+
 void enqueue(void* data) {
   // should block if the size() would become greater than 256
+  pthread_mutex_lock(&m);
+  if (size()==256){
+    pthread_cond_wait(&cv, &m);
+  }
   enq(data);
+  pthread_cond_broadcast(&cv);
+  pthread_mutex_unlock(&m);
 }
 void* dequeue() {
   // should block if size() is 0
-  return deq();
+  pthread_mutex_lock(&m);
+  if (size()==0){
+    pthread_cond_wait(&cv, &m);
+  }
+  void *ret = deq();
+  pthread_cond_broadcast(&cv);
+  pthread_mutex_unlock(&m);
+  return ret;
+
 }
 ````
 
@@ -147,15 +164,42 @@ For performance, multiple threads must be able to call `shortest` at the same ti
  
 Use mutex lock and condition variables to implement a reader-writer solution. An incomplete attempt is shown below. Though this attempt is threadsafe (thus sufficient for demo day!), it does not allow multiple threads to calculate `shortest` path at the same time and will not have sufficient throughput.
 ````C
+int readers;
+int reading;
+int writers;
+int writing;
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t cv = PTHREAD_COND_INITIALIZER;
+
+
 path_t* shortest_safe(graph_t* graph, int i, int j) {
   pthread_mutex_lock(&m);
+  readers++;
+  while(writers || writing){
+    pthread_cond_wait(&r_cv, &m);
+  }
+  reading++;
+  pthread_mutex_unlock(&m);
   path_t* path = shortest(graph, i, j);
+  pthread_mutex_lock(&m);
+  reading--;
+  readers--;
+  if(!reading && writers) pthread_cond_signal(&w_cv, &m);
   pthread_mutex_unlock(&m);
   return path;
 }
 void set_edge_safe(graph_t* graph, int i, int j, double dist) {
   pthread_mutex_lock(&m);
+  writers++;
+  while(reading || writing){
+    pthread_cond_wait(&w_cv, &m);
+  }
+  writing++;
   set_edge(graph, i, j, dist);
+  writing--;
+  writers--;
+  if(writers) pthread_cond_signal(&w_cv, &m);
+  else if(readers) pthread_cond_broadcast(&r_cv, &m);
   pthread_mutex_unlock(&m);
 }
 ````
