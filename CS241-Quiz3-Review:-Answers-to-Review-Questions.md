@@ -51,6 +51,7 @@ int main(int argv, char** argc) {
   while(d--) pthread_create(&tid, NULL, func, "W"); 
   pthread_exit(NULL); 
   /*Process will finish when all threads have exited */
+  // number of 'W' printed: min(a+c, b+d)
 }
 ````
 
@@ -65,14 +66,17 @@ void* turn;
 void* func(void* mesg) {
   while(1) {
 // Add mutex lock and condition variable calls ...
-
+  pthread_mutex_lock(&m);
     while(turn == mesg) { 
         /* poll again ... Change me - This busy loop burns CPU time! */ 
+        pthread_cond_wait(&cv, &m);
     }
 
     /* Do stuff on this thread */
     puts( (char*) mesg);
     turn = mesg;
+    pthread_cond_signal(&cv);
+  pthread_mutex_unlock(&m);
     
   }
   return 0;
@@ -89,14 +93,28 @@ int main(int argc, char** argv){
 ## Q5
 Identify the critical sections in the given code. Add mutex locking to make the code thread safe. Add condition variable calls so that `total` never becomes negative or above 1000. Instead the call should block until it is safe to proceed. Explain why `pthread_cond_broadcast` is necessary.
 ````C
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t cv = PTHREAD_COND_INITIALIZER;
 int total;
 void add(int value) {
  if(value < 1) return;
+ pthread_mutex_lock(&m);
+ while (total+value > 1000){
+  pthread_cond_wait(&cv, &m);
+ }
  total += value;
+ pthread_cond_broadcast(&cv); // multiple threads can subtract if a large enough value is added to total
+ pthread_mutex_unlock(&m);
 }
 void sub(int value) {
  if(value < 1) return;
+ pthread_mutex_lock(&m);
+ while (total-value < 0){
+  pthread_cond_wait(&cv, &m);
+ }
  total -= value;
+ pthread_cond_broadcast(&cv);
+ pthread_mutex_unlock(&m);
 }
 ````
 
