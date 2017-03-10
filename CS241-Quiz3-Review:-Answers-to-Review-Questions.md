@@ -169,7 +169,8 @@ int reading;
 int writers;
 int writing;
 pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
-pthread_cond_t cv = PTHREAD_COND_INITIALIZER;
+pthread_cond_t w_cv = PTHREAD_COND_INITIALIZER;
+pthread_cond_t r_cv = PTHREAD_COND_INITIALIZER;
 
 
 path_t* shortest_safe(graph_t* graph, int i, int j) {
