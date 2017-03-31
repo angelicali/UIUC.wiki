@@ -8,4 +8,4 @@ personal notes for review, DO NOT HAVE REAL QUIZ QUESTIONS
     - [Quiz3 Review](https://github.com/angelicali/UIUC/wiki/CS241-Quiz3-Review)   Threads & Synchronization
         - [Answers to review questions](https://github.com/angelicali/UIUC/wiki/CS241-Quiz3-Review:-Answers-to-Review-Questions)
     - [Quiz4 Review](https://github.com/angelicali/UIUC/wiki/CS241-Quiz4-Review)   Deadlock & IPC
-        - [Answers to review questions](https://github.com/angelicali/UIUC/wiki/CS241-Quiz4-Review:-Answers-to-Review-Questions)
+
