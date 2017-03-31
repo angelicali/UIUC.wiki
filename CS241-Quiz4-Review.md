@@ -11,7 +11,7 @@ Things to review:
      - given potential dining philosopher code, decide if there's deadlock
   - page tables
      - calculate bits needed for the offset given size of a page 
-     - know the definition of TLB
+     - know the definition of TLB, dirty bit
   - pipe
      - know how to initialize and use a pipe
   - file
