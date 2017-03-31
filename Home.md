@@ -1,3 +1,5 @@
+personal notes for review
+
 - CS241
     - [Quiz1 Review](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review)   C
         - Answers to review questions [1](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review:-Answers-to-Review-Questions) [2](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review:-Answers-to-Review-Questions-2)
