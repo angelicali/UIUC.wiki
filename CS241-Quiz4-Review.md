@@ -1,9 +1,13 @@
 topics: threading, deadlock, dining philosophers, page tables, and pipes    
 Things to review:   
+  - threading
+     - given (incorrect) barrier code, predict its behavior
+     - given code using semaphore(s), figure out the correct initial value for semephore
   - deadlock
-     - identify Coffman condition given specific situation
+     - identify Coffman condition given specific situations
+     - draw resources allocation graph and identify deadlock
   - dining philosophers
-     - can't remember..
+     - given potential dining philosopher code, locate problems/issues in the code
   - page tables
      - calculate bits needed for the offset given size of a page 
      - know the definition of TLB
