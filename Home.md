@@ -1,4 +1,4 @@
-personal notes for review
+personal notes for review, DO NOT HAVE REAL QUIZ QUESTIONS
 
 - CS241
     - [Quiz1 Review](https://github.com/angelicali/UIUC/wiki/CS241-Quiz1-Review)   C
