@@ -1,7 +1,10 @@
-topics: threading, deadlock, dining philosophers, page tables, and pipes    
-Things to review:   
-  - threading
-     - given code using mutex lock, spot problems/issues in code (spurious wakeup, etc.)
+# threading #
+  - possible errors in thread code:
+     - f
+  - possible errors in mutex_lock code:
+     - spurious wakeup
+
+Editing....
      - given (incorrect) barrier code, predict its behavior
      - given code using semaphore(s), figure out the correct initial value for semaphore
   - deadlock
