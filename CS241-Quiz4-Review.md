@@ -1,21 +1,28 @@
 # threading #
   - possible errors in thread code:
-     - f
+     - free memory used by thread before it finishes
   - possible errors in mutex_lock code:
      - spurious wakeup
-
-Editing....
-     - given (incorrect) barrier code, predict its behavior
-     - given code using semaphore(s), figure out the correct initial value for semaphore
-  - deadlock
-     - identify Coffman condition given specific situations
-     - draw resources allocation graph and identify deadlock
+     - cv needs to be used with mutex
+  - barrier implementation
+     - make sure ALL threads can go through with the nth thread arrives
+  - semaphores
+     - semaphore with initial value 1 can be used as mutex
+# deadlock #
+  - identify Coffman condition (not satisfied) given specific situations
+     - Circular Wait, Mutual Exclusion, Hold and Wait, No Pre-emption
+  - draw resources allocation graph and identify deadlock
+     - all processes blocked are deadlocked
   - dining philosophers
-     - given potential dining philosopher code, decide if there's deadlock
-  - page tables
-     - calculate bits needed for the offset given size of a page 
-     - know the definition of TLB, dirty bit
-  - pipe
-     - know how to initialize and use a pipe
-  - file
-     - know how to use `fseek`(`SEEK_END`, `SEEK_SET`) `ftell`
+     - given potential dining philosopher solution, decide if there's deadlock
+# page tables #
+  - calculate bits needed for the offset given size of a page 
+  - terms:
+     - TLB
+     - dirty bit, read only bit
+# pipe #
+  - know how to initialize and use a pipe
+# files #
+  - `fseek`: set position
+     - `SEEK_SET`, `SEEK_CUR`, `SEEK_END`
+  - `ftell`: get position
