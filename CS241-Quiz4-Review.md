@@ -12,7 +12,7 @@
   - identify Coffman condition (not satisfied) given specific situations
      - Circular Wait, Mutual Exclusion, Hold and Wait, No Pre-emption
   - draw resources allocation graph and identify deadlock
-     - all processes blocked are deadlocked
+     - ALL processes blocked are deadlocked (not just the ones in cycle)
   - dining philosophers
      - given potential dining philosopher solution, decide if there's deadlock
 # page tables #
