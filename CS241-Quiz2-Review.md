@@ -15,7 +15,7 @@
 # Memory Allocation #
 ## Placement Strategy #
 **Best Fit** O(n); high external fragmentation   
-**Worst Fit** O(n); bad for large allocations
+**Worst Fit** O(n); bad for large allocations   
 **First Fit** average O(1)  
 
 **Buddy Allocator** fast(easy coalescing, like 2048); high internal fragmentation   
