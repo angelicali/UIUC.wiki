@@ -22,8 +22,7 @@ void format(int v) {
 ````
 ## Q2
 Which one of the following does not cause a process to exit?
-* Returning from the pthread's starting function in the last running thread. <- This thread will exit. The process won't.
-* The original thread returning from main.
+* Returning from the pthread's starting function in the last running thread.
 * Any thread causing a segmentation fault.
 * Any thread calling `exit`. 
 * Calling `pthread_exit` in the main thread with other threads still running. <- If `pthread_exit` is called with no other thread running, the process will exit; if the main thread returns/calls exit with other threads running, they'll all be killed.
