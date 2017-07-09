@@ -5,7 +5,7 @@
      - spurious wakeup
      - cv needs to be used with mutex
   - barrier implementation
-     - make sure ALL threads can go through with the nth thread arrives
+     - make sure ALL threads can go through when the nth thread arrives
   - semaphores
      - semaphore with initial value 1 can be used as mutex
 # deadlock #
